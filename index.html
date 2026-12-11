@@ -24,10 +24,10 @@
       
         
         <section class="hero" id="home">
-        <div class="hero-column">
+        <div class="hero-copy">
          <h5 class="flourish">
         ⠀⠀⠀<br>⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀ ⠀        ⠀⣠⣏⠰⠎⢀⣣⣈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀<br>
+    ⠀⠀⠀⠀⠀⠀ ⠀        ⣠⣏ ⠎⢀⣣⣈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀<br>
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⠍⠟⠉⣩⠖⠉⠁⠀⠈⠙⠦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀<br>
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠌⣼⠃⠀⠀⠀⠀⠀⠀⠀⠘⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀<br>
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢨⢸⣏⠀⠀⠀⢠⣤⣤⠀⠀⠀⢹⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀<br>
@@ -58,6 +58,11 @@
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠉⠉⠀⢀⠊⣀⡂⡀⠈⠢⢄⡀⠈⠉⠀⣀⣾⠃<br>
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢆⣃⡼⠀⠀⠈⠀⠉⠛⠲⠟⠋⠁⠀<br>
             </H5>
+          <div class="hero-chatbox">
+            <h1 class="hero-title">Hi, I'm Abigail Lozano</h1>
+            <p class="hero-typing-copy">I'm a User Experience Designer creating thoughtful, practical digital experiences that express individual and brand identity into meaningful web interactions</p>
+            <a class="hero-action" href="#projects">View Projects <span aria-hidden="true">→</span></a>
+          </div>
         </div>
         <div class="hero-column">
           <div id="hero-img" >
@@ -65,13 +70,6 @@
          </div>
                         
         </div>
-                 <div class="hero-chatbox">
-                        
-                        <h1 class="hero-title">Hi, I'm Abigail Lozano</h1>
-                        <h2 class="hero-typing-copy">UX designer and developer
-                        <span class="section-nav-box"><button class="hero-button section-nav-button" type="button" data-section-step="next" aria-label="Next section">&gt;&gt;</button></span>
-                        </h2>
-          </div>
         
         </section>
 
@@ -161,10 +159,6 @@
                         <button class="project-player-button project-forward-button" id="project-forward" type="button" aria-label="Next project" title="Next project">></button>
                     </div>
                 </div>
-            </div>
-            <div class="section-navigation">
-                <span class="section-nav-box"><button class="section-nav-button" type="button" data-section-step="previous" aria-label="Previous section">&lt;&lt;</button></span>
-                <span class="section-nav-box"><button class="section-nav-button" type="button" data-section-step="next" aria-label="Next section">&gt;&gt;</button></span>
             </div>
         </section>
         <dialog class="project-dialog" aria-labelledby="project-dialog-title">
@@ -333,63 +327,84 @@
         </pre>
 
         <section class="About-me container" id="about">
-
-            
-            <div class="grid-container row">
-                <div class="col-md-5">
+            <div class="about-grid">
+                <div class="about-profile">
                     <div class="about-me-img-container">
-                         <img src="assets/self-side.png" alt="Self portrait of Abigail Lozano" width="300" height="300" align="center">
-                        <div>
-                            Locar
-                        </div>
-                     </div>
-                    
-
-
+                        <img src="assets/self-side.png" alt="Self portrait of Abigail Lozano" width="300" height="300">
+                    </div>
+                    <div class="about-education">
+                        <span class="education-kicker">Education</span>
+                        <strong>University of Central Florida</strong>
+                        <span class="education-degree">B.S. Computer Science</span>
+                        <span class="education-detail">Digital Media Minor</span>
+                    </div>
                 </div>
-                <div class="col-md-7">
-                    <h1 >About Me</h1>
+
+                <div class="about-copy">
                     
-                    <h5> Computer Science Major + Digital Media Minor </h5>
-                     <br>@ University of Central Florida
-                        <br>
-                     Skills: Figma, Canva, HTML, CSS, JavaScript, Unity
-                    </p>
+                    <h1>About Me</h1>
 
-                
-                    <p>    
-                        I've been intrested in design for as long as I can remember and I am passionate about improving digital interfaces with it. Thanks to hackathons, clubs and personal projects, I've been able to exercise my skills.
-                        <br>
-                            In the long term, I look forward to studying Human Computer Interaction studies to expand my knowledge on user experience design and research. 
+                    <div class="about-details">
+                        <section class="about-detail">
+                            <h5>What I do</h5>
+                            <p>I see web and software development as an extension of my love for design. Through involvement in a variety of tech projects, I have gained hands-on experience creating user-friendly and visually appealing digital experiences.</p>
+                        </section>
 
-                    </p>
+                        <section class="about-detail">
+                            <h5>Looking ahead</h5>
+                            <p>I hope to study Human-Computer Interaction and continue creating accessible, user-centered experiences.</p>
+                        </section>
+                    </div>
 
-              </div>
-
-            <div class="section-navigation">
-                <span class="section-nav-box"><button class="section-nav-button" type="button" data-section-step="previous" aria-label="Previous section">&lt;&lt;</button></span>
-                <span class="section-nav-box"><button class="section-nav-button" type="button" data-section-step="next" aria-label="Next section">&gt;&gt;</button></span>
+                    <div class="about-skills" aria-label="Skills">
+                        <span>Figma</span>
+                        <span>Canva</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>Unity</span>
+                        <span>UX Research</span>
+                    </div>
+                </div>
             </div>
+
         </section>
 
         <section class="contact container" id="contact">
-            <h1>Contact me
-            </h1>
-            <p>If you would like to get in touch, please reach out via email or connect with me on LinkedIn.</p>
-                        
-                        <div class="contact-actions" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-                            <a href="mailto:ab.lozano317@gmail.com" class="icon-btn email"target="_blank" rel="noopener noreferrer" aria-label="Mail" title="Mail">
-                                <i class="fa fa-envelope" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/in/abigail-lozano317/" class="icon-btn linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn">
-                                <i class="fa fa-linkedin" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://www.github.com/ablozano317" class="icon-btn github" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub">
-                                <i class="fa fa-github" aria-hidden="true"></i>
-                            </a>
-                        </div>
-            <div class="section-navigation">
-                <span class="section-nav-box"><button class="section-nav-button" type="button" data-section-step="previous" aria-label="Previous section">&lt;&lt;</button></span>
+            <div class="contact-grid">
+                <div class="contact-intro">
+                    
+                    <h1>Contact Me </h1>
+                    <p class="contact-status"><span aria-hidden="true"></span> Available for opportunities</p>
+                    <p class="contact-description">I’m always happy to discuss design, development, or collaboration ideas.</p>
+                </div>
+
+                <div class="contact-actions" aria-label="Social and professional links">
+                    <a href="mailto:ab.lozano317@gmail.com" class="contact-link" aria-label="Email Abigail">
+                        <span class="contact-link-icon"><i class="fa fa-envelope" aria-hidden="true"></i></span>
+                        <span class="contact-link-copy">
+                            <strong>Email</strong>
+                            <span>ab.lozano317@gmail.com</span>
+                        </span>
+                        <span class="contact-link-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/abigail-lozano317/" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                        <span class="contact-link-icon"><i class="fa fa-linkedin" aria-hidden="true"></i></span>
+                        <span class="contact-link-copy">
+                            <strong>LinkedIn</strong>
+                            <span>Abigail Lozano</span>
+                        </span>
+                        <span class="contact-link-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a href="https://www.github.com/ablozano317" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                        <span class="contact-link-icon"><i class="fa fa-github" aria-hidden="true"></i></span>
+                        <span class="contact-link-copy">
+                            <strong>GitHub</strong>
+                            <span>@ablozano317</span>
+                        </span>
+                        <span class="contact-link-arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
             </div>
         </section>
     </main>

@@ -15,16 +15,41 @@ window.onload = function() {
         });
     }
 
+    const portrait = document.querySelector('#hero-img');
+    const portraitImage = portrait?.querySelector('img');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (portrait && portraitImage?.naturalWidth && !prefersReducedMotion) {
+        const { width, height } = portrait.getBoundingClientRect();
+        const pixelSize = Math.max(8, Math.ceil(Math.sqrt((width * height) / 4000)));
+        const columns = Math.ceil(width / pixelSize);
+        const rows = Math.ceil(height / pixelSize);
+        const reveal = document.createElement('div');
+
+        reveal.className = 'hero-pixel-reveal';
+        reveal.setAttribute('aria-hidden', 'true');
+        reveal.style.gridTemplateColumns = `repeat(${columns}, 1fr)`;
+        reveal.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+
+        for (let index = 0; index < columns * rows; index += 1) {
+            const pixel = document.createElement('span');
+            pixel.style.setProperty('--pixel-delay', `${Math.random() * 1000}ms`);
+            reveal.append(pixel);
+        }
+
+        portrait.append(reveal);
+        window.setTimeout(() => reveal.remove(), 1400);
+    }
+
     
     const flourish = document.querySelector('.flourish');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const sections = Array.from(document.querySelectorAll('#main-content > section'));
     const sectionButtons = document.querySelectorAll('.section-nav-button[data-section-step]');
     const sectionTabs = document.querySelectorAll('.section-tab[data-section-target]');
     const typingCompletionTimers = new WeakMap();
 
-    if (sections.length && sectionButtons.length) {
+    if (sections.length && (sectionButtons.length || sectionTabs.length)) {
         const hashSectionIndex = sections.findIndex((section) => `#${section.id}` === window.location.hash);
         let activeSectionIndex = hashSectionIndex >= 0 ? hashSectionIndex : 0;
         const restartTyping = (section) => {
@@ -183,6 +208,22 @@ window.onload = function() {
         let currentAbsoluteIndex = 0;
         let scrollAnimationFrame;
 
+        const updateCardEmphasis = () => {
+            const listCenter = projectList.getBoundingClientRect().left +
+                (projectList.clientWidth / 2);
+
+            projectList.querySelectorAll('.project-item').forEach((item) => {
+                const card = item.querySelector('.article-card');
+                if (!card) return;
+
+                const bounds = item.getBoundingClientRect();
+                const itemCenter = bounds.left + (bounds.width / 2);
+                const distance = Math.abs(itemCenter - listCenter);
+                const scale = Math.max(0.94, 1 - (distance / Math.max(projectList.clientWidth, 1)) * 0.12);
+                card.style.setProperty('--carousel-scale', scale.toFixed(3));
+            });
+        };
+
         projectItems.forEach((item) => {
             const clone = item.cloneNode(true);
             clone.setAttribute('aria-hidden', 'true');
@@ -298,6 +339,39 @@ window.onload = function() {
         updateControls();
         updateCardEmphasis();
     }
+
+    const projectDialog = document.querySelector('.project-dialog');
+    const projectDialogContent = projectDialog?.querySelector('.project-dialog-content');
+    const projectDialogClose = projectDialog?.querySelector('.project-dialog-close');
+    const isTouchLayout = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+    if (projectDialog && projectDialogContent && projectDialogClose && isTouchLayout) {
+        document.querySelectorAll('.project-item .article-card').forEach((card) => {
+            card.addEventListener('click', (event) => {
+                if (event.target.closest('.popup-link')) return;
+
+                const popup = card.querySelector('.card-popup');
+                if (!popup) return;
+
+                event.preventDefault();
+                projectDialogContent.replaceChildren();
+
+                popup.querySelectorAll('h3, p, a').forEach((element) => {
+                    projectDialogContent.append(element.cloneNode(true));
+                });
+
+                if (typeof projectDialog.showModal === 'function') {
+                    projectDialog.showModal();
+                }
+            });
+        });
+
+        projectDialogClose.addEventListener('click', () => projectDialog.close());
+        projectDialog.addEventListener('click', (event) => {
+            if (event.target === projectDialog) projectDialog.close();
+        });
+    }
+
 (function () {
   const symbols = ['⟡', '✦', '˖', '⁺', '₊', '˚', '⊹', '‧'];
   const canTrail = window.matchMedia('(hover: hover)').matches &&

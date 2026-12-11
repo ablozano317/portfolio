@@ -21,7 +21,7 @@ window.onload = function() {
 
     if (portrait && portraitImage?.naturalWidth && !prefersReducedMotion) {
         const { width, height } = portrait.getBoundingClientRect();
-        const pixelSize = Math.max(8, Math.ceil(Math.sqrt((width * height) / 4000)));
+        const pixelSize = Math.max(4, Math.ceil(Math.sqrt((width * height) / 7000)));
         const columns = Math.ceil(width / pixelSize);
         const rows = Math.ceil(height / pixelSize);
         const reveal = document.createElement('div');

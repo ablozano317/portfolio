@@ -319,6 +319,7 @@ ul {
 
 .hero-pixel-reveal span {
   background: #c7aaa3;
+  border-radius: 2px !important;
   animation: hero-pixel-disappear 300ms steps(1, end) var(--pixel-delay) forwards;
 }
 
@@ -1936,6 +1937,47 @@ html.section-navigation-page #main-content > section.hero {
 @media (min-width: 769px) {
   html.section-navigation-page #main-content > section.hero {
     min-height: 100svh;
+  }
+
+  .hero-copy {
+    flex-basis: 580px;
+  }
+
+  .hero-column {
+    flex-basis: min(580px, 64svh);
+  }
+
+  .hero-chatbox {
+    width: min(100%, 580px);
+    padding: 24px 28px;
+  }
+
+  .hero .hero-title {
+    font-size: clamp(2rem, 2.5vw, 2.25rem);
+    line-height: 1.12;
+  }
+
+  .hero .hero-typing-copy {
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    line-height: 1.45;
+  }
+
+  .hero-action {
+    min-height: 46px;
+    padding: 9px 14px;
+    font-size: 14px;
+  }
+
+  .flourish {
+    font-size: min(1.88svh, 17px);
+  }
+
+  #hero-img {
+    max-height: 64svh;
+  }
+
+  #hero-img img {
+    height: min(64svh, 580px);
   }
 }
 
